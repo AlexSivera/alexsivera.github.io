@@ -103,6 +103,82 @@
     }
   });
 
+  /* ---------- Portada: «Webs que se parecen a tu…» ----------
+     La palabra y la pantalla de móvil cambian a la vez; el campo toma el color de cada negocio.
+     Sin JS o con movimiento reducido se queda en «negocio» y la primera pantalla. */
+  var portada = document.querySelector('[data-rotor]');
+  if (portada && !reduce) {
+    var palabras = portada.querySelectorAll('.rotor-palabra');
+    var pantallas = portada.querySelectorAll('.rotor-pantalla');
+    var campo = portada.querySelector('.rotor-campo');
+    var pausa = portada.querySelector('[data-rotor-pausa]');
+    var pausaTexto = portada.querySelector('[data-rotor-texto]');
+    var cuenta = portada.querySelector('[data-rotor-n]');
+    var paso = 0, actual = 0, temporizador = null;
+    var pausadoUsuario = false, pausadoEncima = false, fuera = false;
+
+    var precargar = function (i) {
+      [].forEach.call(pantallas, function (p) { p.classList.remove('siguiente'); });
+      var sig = pantallas[i];
+      if (sig && !sig.classList.contains('activa')) sig.classList.add('siguiente');
+    };
+    var siguientePantalla = function (k) {
+      var p = palabras[(k + 1) % palabras.length];
+      return p ? +p.dataset.p : 0;
+    };
+    var mostrarPantalla = function (i) {
+      if (i === actual) return;
+      var vieja = pantallas[actual], nueva = pantallas[i];
+      vieja.classList.remove('activa');
+      vieja.classList.add('sale');
+      setTimeout(function () { vieja.classList.remove('sale'); }, 460);
+      nueva.classList.remove('siguiente');
+      nueva.classList.add('activa');
+      campo.style.setProperty('--c', nueva.dataset.c);
+      campo.style.setProperty('--t', nueva.dataset.t);
+      if (cuenta) cuenta.textContent = String(i + 1).padStart(2, '0');
+      actual = i;
+    };
+    var avanzar = function () {
+      var vieja = palabras[paso];
+      // Tras «negocio» la vuelta empieza en la segunda palabra: «negocio» solo sale al cargar.
+      paso = paso + 1 < palabras.length ? paso + 1 : 1;
+      var nueva = palabras[paso];
+      vieja.classList.remove('activa');
+      vieja.classList.add('sale');
+      setTimeout(function () { vieja.classList.remove('sale'); }, 320);
+      nueva.classList.add('activa');
+      mostrarPantalla(+nueva.dataset.p);
+      precargar(siguientePantalla(paso));
+    };
+    var arrancar = function () {
+      clearInterval(temporizador);
+      temporizador = null;
+      if (!pausadoUsuario && !pausadoEncima && !fuera && !document.hidden) temporizador = setInterval(avanzar, 2800);
+    };
+
+    if (pausa) {
+      pausa.addEventListener('click', function () {
+        pausadoUsuario = !pausadoUsuario;
+        pausa.setAttribute('aria-pressed', String(pausadoUsuario));
+        pausaTexto.textContent = pausadoUsuario ? 'Seguir' : 'Pausar';
+        arrancar();
+      });
+    }
+    // Se para mientras se mira o se tabula por la pantalla, y cuando la portada no se ve.
+    campo.addEventListener('mouseenter', function () { pausadoEncima = true; arrancar(); });
+    campo.addEventListener('mouseleave', function () { pausadoEncima = false; arrancar(); });
+    campo.addEventListener('focusin', function () { pausadoEncima = true; arrancar(); });
+    campo.addEventListener('focusout', function () { pausadoEncima = false; arrancar(); });
+    document.addEventListener('visibilitychange', arrancar);
+    if (io) {
+      new IntersectionObserver(function (e) { fuera = !e[0].isIntersecting; arrancar(); }).observe(portada);
+    }
+    precargar(siguientePantalla(0));
+    // La primera vuelta tarda un poco más: da tiempo a leer «tu negocio».
+    setTimeout(function () { if (!temporizador && !pausadoUsuario && !pausadoEncima && !fuera) { avanzar(); arrancar(); } }, 2200);
+  }
+
   /* ---------- Formulario «Cuéntame tu negocio» ---------- */
   var form = document.querySelector('[data-carta]');
   if (form) {

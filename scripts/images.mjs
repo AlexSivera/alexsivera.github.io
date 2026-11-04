@@ -34,6 +34,10 @@ const images = [
   { src: 'beekery-hero', widths: [480, 960, 1440] },
   { src: 'beekery-agenda', widths: DESK },
   { src: 'beekery-mobile', widths: PHONE },
+  // Demos para negocios de la Marina Alta (noviembre 2026): portada en escritorio y en móvil,
+  // capturadas de la web publicada. Los nombres coinciden con los de scripts/proyectos.mjs.
+  ...['gula', 'niki', 'boreal', 'bernies', 'sacristia', 'federico', 'cristina', 'basilico', 'pizza', 'harythai', 'xato']
+    .flatMap((k) => [{ src: `${k}-escritorio`, widths: DESK }, { src: `${k}-movil`, widths: PHONE }]),
   // Apps propias (capturas con datos de prueba; PituViajes, capturas de su modo demostración)
   { src: 'app-entreno-inicio', widths: PHONE },
   { src: 'app-entreno-peso', widths: PHONE },
