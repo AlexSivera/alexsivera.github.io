@@ -435,7 +435,8 @@ html:has(.menu[open]) { overflow: hidden; }
   margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
   text-wrap: initial;
 }
-.portada-linea { display: block; }
+/* balance: si «Webs que se parecen a tu» parte en dos, que no deje «a tu» sola. */
+.portada-linea { display: block; text-wrap: balance; }
 .portada-titulo .trazo-tachado { color: var(--tinta-2); }
 
 /* Las palabras se apilan en la misma celda: el hueco mide lo que la más larga y nada se mueve al cambiar. */
