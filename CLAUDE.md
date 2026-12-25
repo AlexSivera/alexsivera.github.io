@@ -33,7 +33,7 @@ QA visual con Playwright contra `npm run dev` a 1440, 768 y 390 px.
 
 ## Reglas del proyecto
 
-- **No inventar**: clientes, testimonios, cifras, años de experiencia, precios, plazos. Las 6 webs que se enseñan (Beekery, Boreal, Basilico, Niki & Niki, GULA, Cristina Alexandre) son estudios propios sin encargo; Seriart, el único encargo real, ya no se enseña. Lo que dice cada ficha sale del `docs/design-direction.md` de su proyecto.
+- **No inventar**: clientes, testimonios, cifras, años de experiencia, precios, plazos. Las 6 webs que se enseñan (Bergante, Beekery, Pizza del Barrio, Boreal, Basilico y Cristina Alexandre; las tres primeras, elegidas por Alex el 25/12/2026) son estudios propios sin encargo; Seriart, el único encargo real, ya no se enseña. Lo que dice cada ficha sale del `docs/design-direction.md` de su proyecto.
 - **Precio** (dado por Alex, 25/12/2026): «Desde 290 € + IVA», en la hoja de contacto de la portada y en las preguntas de `contacto/`. Del plan mensual solo se dice que existe (alojamiento y cambios), sin cifra, hasta que Alex la dé.
 - **Nada de «a mano»** (25/12/2026): Alex hace las webs con Claude, así que se dice «hecha a medida», nunca «programada a mano» ni «hecha a mano».
 - **WhatsApp pendiente**: Alex quiere un botón de WhatsApp (cabecera, portada, contacto y pie), pero falta su número. No poner ninguno inventado.

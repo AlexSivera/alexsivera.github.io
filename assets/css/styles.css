@@ -427,7 +427,8 @@ html:has(.menu[open]) { overflow: hidden; }
   justify-content: center;
 }
 .portada-titulo {
-  font-size: clamp(2.45rem, .9rem + 5.2vw, 4.2rem);
+  /* En móviles estrechos baja un poco para que «hamburguesería» quepa en una línea. */
+  font-size: clamp(2rem, .3rem + 8.9vw, 2.45rem);
   font-weight: 800;
   line-height: .95;
   letter-spacing: -.045em;
@@ -435,6 +436,7 @@ html:has(.menu[open]) { overflow: hidden; }
   margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
   text-wrap: initial;
 }
+@media (min-width: 24em) { .portada-titulo { font-size: clamp(2.45rem, .9rem + 5.2vw, 4.2rem); } }
 /* balance: si «Webs que se parecen a tu» parte en dos, que no deje «a tu» sola. */
 .portada-linea { display: block; text-wrap: balance; }
 .portada-titulo .trazo-tachado { color: var(--tinta-2); }

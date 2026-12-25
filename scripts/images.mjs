@@ -17,7 +17,7 @@ const PHONE = [360, 720];
 const images = [
   // Las 6 webs para negocios de la Marina Alta: portada en escritorio y en móvil, capturadas de la
   // web publicada. Los nombres coinciden con los de scripts/proyectos.mjs.
-  ...['boreal', 'beekery', 'basilico', 'niki', 'gula', 'cristina']
+  ...['bergante', 'beekery', 'boreal', 'pizza', 'basilico', 'cristina']
     .flatMap((k) => [{ src: `${k}-escritorio`, widths: DESK }, { src: `${k}-movil`, widths: PHONE }]),
   // Apps propias (capturas con datos de prueba; PituViajes, capturas de su modo demostración)
   { src: 'app-entreno-inicio', widths: PHONE },

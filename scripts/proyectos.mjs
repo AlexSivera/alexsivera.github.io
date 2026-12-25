@@ -17,13 +17,13 @@ const DEMO = 'https://alexsivera.github.io/';
 // Son 6 a propósito: solo las mejores. Antes de añadir otra, quitar una.
 export const proyectos = [
   {
-    id: 'boreal', nombre: 'Boreal', tipo: 'Floristería', lugar: 'Dénia', corto: 'Floristería · Dénia',
-    c: '#8E9E86', t: '#121611', concepto: 'Ramos para hoy, bodas para siempre',
-    idea: 'Dos encargos con la misma firma: el ramo de hoy y la boda entera. A mitad de página la web cambia de escala, del claro de la tienda al cálido de las velas, y la portada recorta la fachada real en arco, como su puerta de buganvilla.',
-    colores: [['#F2ECE1', 'papel'], ['#8E9E86', 'salvia de la fachada'], ['#A8285E', 'buganvilla'], ['#121611', 'noche de bodas']],
-    tipos: 'Instrument Serif, Instrument Sans y DM Mono', web: 'floristeria-boreal-denia/', h: 750,
-    altMovil: 'Portada móvil de Boreal: la fachada de la floristería con buganvilla, el titular «Ramos para hoy, bodas para siempre» y el botón para encargar un ramo.',
-    altEscritorio: 'Portada de escritorio de Boreal: la fachada real recortada en arco, «Ramos para hoy,» a la izquierda y «bodas para siempre.» a la derecha.',
+    id: 'bergante', nombre: 'Bergante', tipo: 'Hamburguesería', lugar: 'Carrer Joan Gil, Ondara', corto: 'Hamburguesería · Ondara',
+    c: '#D9262C', t: '#FFFFFF', concepto: 'Acero y sinvergüenza',
+    idea: 'Su cocina a las nueve de la noche: acero, luz dura y sus propias fotos de producto, sin una sola de stock. El nombre pasa por detrás del pan, la burger del mes llega como una comanda de cocina y la Döner B se monta capa a capa mientras bajas.',
+    colores: [['#0E0E0F', 'acero'], ['#F1EADF', 'crema de la carta'], ['#D9262C', 'rojo Bergante'], ['#BFBCC2', 'gris de estudio']],
+    tipos: 'Big Shoulders Display, Archivo e IBM Plex Mono', web: 'bergante-burger-ondara/', h: 750,
+    altMovil: 'Portada móvil de Bergante: «bergante, persona pícara o sinvergüenza», el nombre gigante por detrás de una hamburguesa con queso fundido y el botón rojo para reservar mesa.',
+    altEscritorio: 'Portada de escritorio de Bergante: BERGANTE en letras gigantes color crema que pasan por detrás del pan de una hamburguesa con queso y bacon, sobre fondo oscuro, con los botones de reservar mesa y ver la carta.',
   },
   {
     id: 'beekery', nombre: 'Beekery', tipo: 'Obrador de pan y pastelería', lugar: 'Dénia', corto: 'Obrador de pan · Dénia',
@@ -35,6 +35,24 @@ export const proyectos = [
     altEscritorio: 'Portada de escritorio de Beekery: fondo oscuro y cálido, BEEKERY en versales blancas junto a una hogaza sobre una pala de madera, un sello circular que gira y una etiqueta con los panes de hoy.',
   },
   {
+    id: 'boreal', nombre: 'Boreal', tipo: 'Floristería', lugar: 'Dénia', corto: 'Floristería · Dénia',
+    c: '#8E9E86', t: '#121611', concepto: 'Ramos para hoy, bodas para siempre',
+    idea: 'Dos encargos con la misma firma: el ramo de hoy y la boda entera. A mitad de página la web cambia de escala, del claro de la tienda al cálido de las velas, y la portada recorta la fachada real en arco, como su puerta de buganvilla.',
+    colores: [['#F2ECE1', 'papel'], ['#8E9E86', 'salvia de la fachada'], ['#A8285E', 'buganvilla'], ['#121611', 'noche de bodas']],
+    tipos: 'Instrument Serif, Instrument Sans y DM Mono', web: 'floristeria-boreal-denia/', h: 750,
+    altMovil: 'Portada móvil de Boreal: la fachada de la floristería con buganvilla, el titular «Ramos para hoy, bodas para siempre» y el botón para encargar un ramo.',
+    altEscritorio: 'Portada de escritorio de Boreal: la fachada real recortada en arco, «Ramos para hoy,» a la izquierda y «bodas para siempre.» a la derecha.',
+  },
+  {
+    id: 'pizza', nombre: 'Pizza del Barrio', tipo: 'Pizza napolitana para llevar', lugar: 'Saladar, Dénia', corto: 'Pizzería · Dénia',
+    c: '#120D0A', t: '#FFFFFF', concepto: 'Del horno a la caja',
+    idea: 'Son sus palabras: napolitana para llevar. Mientras bajas, una caja de cartón construida en CSS recibe la pizza, se cierra y se imprime con su dirección. Termina donde tiene que terminar: en llamar para encargar.',
+    colores: [['#120D0A', 'noche del horno'], ['#FFC86A', 'llama'], ['#C79D66', 'caja de cartón'], ['#1E3A26', 'carteles']],
+    tipos: 'Big Shoulders Display, Onest y Permanent Marker', web: 'pizza-del-barrio-denia/', h: 750,
+    altMovil: 'Portada móvil de Pizza del Barrio: titular «Napolitana para llevar» sobre la llama del horno, un cartel con la hora de apertura y botones de llamar y WhatsApp.',
+    altEscritorio: 'Portada de escritorio de Pizza del Barrio: una pizza junto a la llama del horno, titular enorme «Napolitana para llevar» y un cartel colgado con la hora a la que se enciende el horno.',
+  },
+  {
     id: 'basilico', nombre: 'Basilico', tipo: 'Tavernetta italovalenciana', lugar: 'Beniarbeig', corto: 'Restaurante italiano · Beniarbeig',
     c: '#1F3F8E', t: '#FFFFFF', concepto: 'Plato azul, mano italiana',
     idea: 'La pasta llega en platos de cerámica azul y blanca, de los de cualquier casa valenciana. Cada foto va enmarcada en ese borde de cobalto, y la carta explica la pasta como lo que es: pasta más salsa, con un selector.',
@@ -42,24 +60,6 @@ export const proyectos = [
     tipos: 'Young Serif y Newsreader', web: 'basilico-tavernetta/', h: 750,
     altMovil: 'Portada móvil de Basilico: platos de pasta y pizza en vajilla azul y blanca alrededor del nombre y un botón verde para reservar mesa.',
     altEscritorio: 'Portada de escritorio de Basilico: «Basilico, Tavernetta italovalenciana» rodeado de platos en cerámica azul y blanca vistos desde arriba.',
-  },
-  {
-    id: 'niki', nombre: 'Niki & Niki', tipo: 'Panadería y brunch', lugar: 'Plaça Fontanella, Dénia', corto: 'Panadería y brunch · Dénia',
-    c: '#1D3A2E', t: '#FFFFFF', concepto: 'Una mesa del Báltico en una plaza del Mediterráneo',
-    idea: 'Recetas de Letonia, masa madre y café en porcelana antigua. Su Instagram mira las mesas desde arriba y la web también: fotos recortadas en círculo, como mesas, y un sello de origen en cada pieza de la vitrina.',
-    colores: [['#F4F0E8', 'mármol'], ['#1D3A2E', 'toldo'], ['#F1C232', 'sillas'], ['#B9654A', 'terracota']],
-    tipos: 'Young Serif y Archivo', web: 'niki-niki-denia/', h: 750,
-    altMovil: 'Portada móvil de Niki & Niki: una mesa vista desde arriba recortada en círculo sobre un sol amarillo y el titular «Masa madre, tartas del Báltico y café en porcelana antigua».',
-    altEscritorio: 'Portada de escritorio de Niki & Niki: titular en serif verde, mesas con porcelana vistas desde arriba en círculos y una nota con lo que hay en la mesa.',
-  },
-  {
-    id: 'gula', nombre: 'GULA', tipo: 'Bar, restaurante y pizzería', lugar: 'Dénia', corto: 'Bar y pizzería · Dénia',
-    c: '#2C9AA3', t: '#16191B', concepto: 'El reloj de Gula',
-    idea: 'Abre a las 6:00 con café y cierra a las 23:30 con pizzas. La portada lee la hora de Dénia y dice qué toca ahora: desayuno, almuerzo, menú o pizza. La marca a pincel que estrenaron en 2026 se respeta, no se reinventa.',
-    colores: [['#EFE9DD', 'papel de la carta'], ['#16191B', 'tinta del logo'], ['#2C9AA3', 'turquesa Gula'], ['#0C4A52', 'petróleo']],
-    tipos: 'Knewave, Barlow Condensed y Barlow', web: 'gula-denia/', h: 750,
-    altMovil: 'Portada móvil de GULA: el nombre a pincel, el horario de 6:00 a 23:30, una tarjeta con lo que hay ahora y una pizza en una tabla.',
-    altEscritorio: 'Portada de escritorio de GULA: el nombre a pincel negro sobre papel crema, una pizza en tabla de madera, la tarjeta «Ahora en Gula» y una regla del día de 6:00 a 23:30.',
   },
   {
     id: 'cristina', nombre: 'Cristina Alexandre', tipo: 'Peluquería', lugar: 'Calle Quevedo, Dénia', corto: 'Peluquería · Dénia',
@@ -74,8 +74,8 @@ export const proyectos = [
 
 // Palabras del rotor de la portada, cada una con su web. «negocio» va primero y sin JS se queda.
 const rotor = [
-  ['panadería', 'beekery'], ['floristería', 'boreal'], ['restaurante', 'basilico'],
-  ['bar', 'gula'], ['peluquería', 'cristina'], ['cafetería', 'niki'],
+  ['panadería', 'beekery'], ['hamburguesería', 'bergante'], ['pizzería', 'pizza'],
+  ['floristería', 'boreal'], ['restaurante', 'basilico'], ['peluquería', 'cristina'],
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
