@@ -273,6 +273,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
   cursor: pointer;
 }
 .menu-boton svg { width: 18px; height: 18px; }
+/* WhatsApp: el canal que usan los negocios. Icono propio (bocadillo), verde solo sobre tinta. */
+.i-wa { width: 1.2em; height: 1.2em; flex: none; }
+.i-wa path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+.i-wa .i-wa-tel { fill: currentColor; stroke: none; }
+.boton-wa { gap: .6rem; }
+.boton-wa:not(.boton-inverso) .i-wa { color: #25d366; }
+.nav .nav-whatsapp { display: inline-flex; align-items: center; gap: .4rem; }
+.cab-whatsapp {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem; margin-left: auto; margin-right: -.75rem;
+  border: 1.5px solid var(--tinta); border-radius: 2px; color: var(--tinta);
+}
+.cab-whatsapp .i-wa { width: 20px; height: 20px; }
+@media (min-width: 60em) { .cab-whatsapp { display: none; } }
 @media (min-width: 60em) {
   .nav { display: block; }
   .menu-boton { display: none; }
@@ -972,6 +986,7 @@ html:not(.js) .rotor-control { display: none; }
   .hoja-cuerpo { grid-template-columns: minmax(0, 1fr) var(--margen); column-gap: var(--sep-margen); align-items: start; }
 }
 .hoja-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+.hoja-acciones-arriba { margin-top: 1.75rem; }
 .hoja-email { color: var(--blanco); font-family: var(--f-grot); font-weight: 600; text-underline-offset: .25em; word-break: break-all; padding-block: .6rem; }
 @media (hover: hover) { .hoja-email:hover { text-decoration-thickness: 3px; } }
 .hoja-pagina { padding-top: clamp(3rem, 7vw, 6rem); }
@@ -1109,6 +1124,7 @@ html:not(.js) .rotor-control { display: none; }
   color: var(--tinta-2); font-size: var(--t-mini);
 }
 .pie-legal p { margin: 0; }
+.pie-legal a { display: inline-block; padding-block: .7rem; }
 @media (min-width: 48em) {
   .pie-in { grid-template-columns: 1.4fr 1fr 1fr; }
 }
@@ -1125,7 +1141,9 @@ html:not(.js) .rotor-control { display: none; }
   visibility: hidden;
   transition: transform .35s var(--ease), visibility 0s linear .35s;
 }
-.barra-movil .boton { width: 100%; }
+.barra-movil { display: grid; grid-template-columns: 1.15fr 1fr; gap: .5rem; }
+.barra-movil .boton { width: 100%; padding-inline: .75rem; }
+.barra-movil .boton:not(.boton-wa) { background: var(--papel); color: var(--tinta); }
 .barra-movil.visible { transform: none; visibility: visible; transition: transform .35s var(--ease); }
 @media (min-width: 48em) { .barra-movil { display: none; } }
 
