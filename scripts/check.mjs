@@ -3,8 +3,7 @@
 import { readFile, stat } from 'node:fs/promises';
 import { dirname, join, normalize } from 'node:path';
 
-const pages = ['index.html', 'proyectos/index.html', 'proyectos/el-pegoli/index.html', 'proyectos/seriart/index.html',
-  'proyectos/fisioterapia-denia/index.html', 'proyectos/beekery/index.html', 'como-trabajo/index.html', 'sobre-mi/index.html',
+const pages = ['index.html', 'proyectos/index.html', 'como-trabajo/index.html', 'sobre-mi/index.html',
   'contacto/index.html', 'privacidad/index.html', '404.html'];
 const errors = [];
 const cache = new Map();

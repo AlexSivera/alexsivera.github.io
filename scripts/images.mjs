@@ -15,28 +15,9 @@ const PHONE = [360, 720];
 
 // crop: [left, top, width, height] en píxeles de la imagen original.
 const images = [
-  // El Pegolí
-  { src: 'pegoli-hero', widths: DESK },
-  { src: 'pegoli-gamba', widths: DESK },
-  { src: 'pegoli-carta', widths: DESK, crop: [300, 170, 2300, 2000] },
-  { src: 'pegoli-antes', widths: DESK },
-  { src: 'pegoli-mobile', widths: PHONE },
-  // Seriart
-  { src: 'seriart-hero', widths: DESK, crop: [0, 0, 2850, 1800] }, // sin la barra de scroll
-  { src: 'seriart-cta', widths: DESK, crop: [180, 180, 2520, 970] },
-  { src: 'seriart-mobile', widths: PHONE },
-  // Fisioterapia Dénia
-  { src: 'fisio-hero', widths: DESK },
-  { src: 'fisio-tratamientos', widths: DESK },
-  { src: 'fisio-proceso', widths: DESK },
-  { src: 'fisio-mobile', widths: PHONE },
-  // Beekery
-  { src: 'beekery-hero', widths: [480, 960, 1440] },
-  { src: 'beekery-agenda', widths: DESK },
-  { src: 'beekery-mobile', widths: PHONE },
-  // Demos para negocios de la Marina Alta (noviembre 2026): portada en escritorio y en móvil,
-  // capturadas de la web publicada. Los nombres coinciden con los de scripts/proyectos.mjs.
-  ...['gula', 'niki', 'boreal', 'bernies', 'sacristia', 'federico', 'cristina', 'basilico', 'pizza', 'harythai', 'xato']
+  // Las 6 webs para negocios de la Marina Alta: portada en escritorio y en móvil, capturadas de la
+  // web publicada. Los nombres coinciden con los de scripts/proyectos.mjs.
+  ...['boreal', 'beekery', 'basilico', 'niki', 'gula', 'cristina']
     .flatMap((k) => [{ src: `${k}-escritorio`, widths: DESK }, { src: `${k}-movil`, widths: PHONE }]),
   // Apps propias (capturas con datos de prueba; PituViajes, capturas de su modo demostración)
   { src: 'app-entreno-inicio', widths: PHONE },

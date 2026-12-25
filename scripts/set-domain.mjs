@@ -10,10 +10,6 @@ if (!/^https:\/\/[^/]+$/.test(site)) {
 const pages = [
   ['index.html', '/', '1.0'],
   ['proyectos/index.html', '/proyectos/', '0.9'],
-  ['proyectos/el-pegoli/index.html', '/proyectos/el-pegoli/', '0.8'],
-  ['proyectos/seriart/index.html', '/proyectos/seriart/', '0.8'],
-  ['proyectos/fisioterapia-denia/index.html', '/proyectos/fisioterapia-denia/', '0.8'],
-  ['proyectos/beekery/index.html', '/proyectos/beekery/', '0.8'],
   ['como-trabajo/index.html', '/como-trabajo/', '0.7'],
   ['sobre-mi/index.html', '/sobre-mi/', '0.7'],
   ['contacto/index.html', '/contacto/', '0.9'],

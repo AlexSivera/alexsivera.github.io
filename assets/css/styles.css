@@ -591,8 +591,8 @@ html:not(.js) .rotor-control { display: none; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.75rem, 3vw, 2.75rem) clamp(.75rem, 1.6vw, 1.25rem);
 }
+/* Seis webs: 2 × 3 en móvil y 3 × 2 desde tablet. */
 @media (min-width: 48em) { .muestrario-pared { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 62em) { .muestrario-pared { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .muestra a { position: relative; display: block; text-decoration: none; color: inherit; }
 .muestra-campo {
   display: block;
@@ -617,40 +617,10 @@ html:not(.js) .rotor-control { display: none; }
 .muestra-pie { display: grid; gap: .1rem; margin-top: .75rem; font-family: var(--f-grot); line-height: 1.3; }
 .muestra-pie b { font-size: clamp(1.0625rem, .98rem + .35vw, 1.3rem); font-weight: 750; letter-spacing: -.02em; }
 .muestra-pie span { font-size: var(--t-small); color: var(--tinta-2); }
-.muestra-caso {
-  position: absolute;
-  top: .6rem; left: .6rem;
-  padding: .3rem .55rem;
-  background: var(--papel);
-  color: var(--tinta);
-  font-family: var(--f-grot);
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  line-height: 1;
-}
 @media (hover: hover) {
   .muestra a:hover .muestra-pantalla { transform: translateY(-5%); }
   .muestra a:hover .muestra-pie b { color: var(--lapiz); }
 }
-/* «¿El tuyo?»: la muestra vacía, en azul lápiz, con la pantalla dibujada a trazos.
-   Con 15 webs completa la última fila en 2 y 4 columnas; en 3 columnas sobra y se oculta. */
-.muestra-tuya .muestra-campo { background: var(--lapiz); }
-.muestra-tuya .muestra-pantalla {
-  display: grid;
-  place-items: center;
-  box-shadow: none;
-  border: 2px dashed rgb(255 255 255 / .8);
-  color: var(--blanco);
-  font-family: var(--f-grot);
-  font-weight: 800;
-  font-size: clamp(1.1rem, .8rem + 1vw, 1.6rem);
-  letter-spacing: -.03em;
-  text-align: center;
-}
-.muestra-tuya .muestra-pie b { color: var(--lapiz); }
-@media (min-width: 48em) and (max-width: 61.99em) { .muestra-tuya { display: none; } }
 .muestrario-pie {
   display: grid;
   gap: 1rem;
@@ -992,6 +962,9 @@ html:not(.js) .rotor-control { display: none; }
 @media (min-width: 62em) { .hoja-pie { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 3rem; } }
 .hoja-intro { font-size: var(--t-lead); line-height: 1.45; max-width: 34em; color: var(--sobre-lapiz); }
 .hoja-intro a { color: var(--blanco); text-underline-offset: .2em; }
+/* El precio de partida, a la vista: filtra antes de escribir. */
+.hoja-precio { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / .3); max-width: 34em; font-family: var(--f-grot); color: var(--sobre-lapiz); line-height: 1.45; }
+.hoja-precio b { color: var(--blanco); font-weight: 750; font-size: 1.15em; letter-spacing: -.01em; }
 .hoja-cuerpo { display: grid; gap: 3rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
 @media (min-width: 70em) {
   .hoja-cuerpo { grid-template-columns: minmax(0, 1fr) var(--margen); column-gap: var(--sep-margen); align-items: start; }

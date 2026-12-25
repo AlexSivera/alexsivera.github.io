@@ -13,36 +13,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 const DEMO = 'https://alexsivera.github.io/';
 
 // c: color de la muestra (sale del negocio); t: color del texto encima (contraste AA comprobado).
-// Orden: el del muestrario, para que no se toquen dos colores parecidos (4 columnas en escritorio, 2 en móvil).
+// Orden: el del muestrario, para que no se toquen dos colores parecidos (3 columnas en escritorio, 2 en móvil).
+// Son 6 a propósito: solo las mejores. Antes de añadir otra, quitar una.
 export const proyectos = [
-  {
-    id: 'bernies', nombre: "Bernie's", tipo: 'Heladería artesanal', lugar: 'Marqués de Campo, Dénia', corto: 'Heladería · Dénia',
-    c: '#FFC61A', t: '#221A14', concepto: 'Happy, hecho aquí',
-    idea: 'La fachada amarilla hecha portada y la vitrina como interfaz: sabores reales, filtros y un selector para montar tu combinación y compartirla por WhatsApp. No es un pedido y no lo finge.',
-    colores: [['#FFC61A', 'fachada'], ['#FFF6E2', 'nata'], ['#221A14', 'chocolate'], ['#283034', 'pizarra del neón']],
-    tipos: 'Fraunces, Figtree y Yesteryear', web: 'bernies-helado-denia/', h: 750,
-    altMovil: "Portada móvil de Bernie's: el rótulo amarillo con el nombre en letra de neón, la foto del interior en la puerta, un cucurucho con bolas y el botón «Cómo llegar».",
-    altEscritorio: "Portada de escritorio de Bernie's: la fachada amarilla con el rótulo, el escaparate oscuro con los productos en vinilo, la puerta con la vitrina real y un cucurucho gigante.",
-  },
-  {
-    id: 'sacristia', nombre: 'La Sacristía', tipo: 'Coctelería y café de arte', lugar: 'Dénia', corto: 'Coctelería · Dénia',
-    c: '#7A1526', t: '#FFFFFF', concepto: 'Retablo',
-    idea: 'El local es el producto: un antiguo garaje convertido en museo barroco por restauradores. La web se compone como un retablo y un catálogo de museo, con cartelas numeradas, y un solo color de fuera: el turquesa del Agua de Dénia.',
-    colores: [['#0E0B0D', 'penumbra'], ['#7A1526', 'terciopelo'], ['#C9A55C', 'oro'], ['#2FD0BD', 'Agua de Dénia']],
-    tipos: 'Bodoni Moda y Jost', web: 'la-sacristia-denia/', h: 750,
-    altMovil: 'Portada móvil de La Sacristía: la barra con sus soles dorados en penumbra, el cartel de «Reservado» y el nombre grabado en oro.',
-    altEscritorio: 'Portada de escritorio de La Sacristía: la contrabarra barroca con soles dorados y, debajo, el frontal del mostrador con el nombre en pan de oro.',
-  },
-  {
-    id: 'seriart', nombre: 'Seriart', tipo: 'Rotulación, vinilo y serigrafía', lugar: 'Dénia', corto: 'Taller de rotulación · Dénia',
-    c: '#2B98D8', t: '#0B141C', concepto: 'El taller, en movimiento',
-    idea: 'Un taller que termina trabajos nuevos cada semana necesitaba una web que pudiera actualizar él mismo. La edita desde un panel sencillo y se publica sola, con el vídeo del propio taller en portada.',
-    colores: [['#0B141C', 'vinilo negro'], ['#2B98D8', 'azul del logotipo'], ['#F2F5F7', 'taller']],
-    tipos: 'Barlow Semi Condensed y Barlow', web: 'seriart/', caso: 'seriart/',
-    img: { movil: 'seriart-mobile', escritorio: 'seriart-hero' }, h: 758,
-    altMovil: 'Portada móvil de Seriart: vídeo del taller rotulando una furgoneta y el botón para pedir presupuesto.',
-    altEscritorio: 'Portada de escritorio de Seriart: titular «Rotulación y vinilo profesional en Dénia» sobre el vídeo del taller rotulando una furgoneta.',
-  },
   {
     id: 'boreal', nombre: 'Boreal', tipo: 'Floristería', lugar: 'Dénia', corto: 'Floristería · Dénia',
     c: '#8E9E86', t: '#121611', concepto: 'Ramos para hoy, bodas para siempre',
@@ -53,40 +26,13 @@ export const proyectos = [
     altEscritorio: 'Portada de escritorio de Boreal: la fachada real recortada en arco, «Ramos para hoy,» a la izquierda y «bodas para siempre.» a la derecha.',
   },
   {
-    id: 'harythai', nombre: 'Hary Thai', tipo: 'Masaje tailandés', lugar: 'Barrio del puerto, Dénia', corto: 'Masaje tailandés · Dénia',
-    c: '#3A1525', t: '#FFFFFF', concepto: 'Detrás de la cortina',
-    idea: 'De una calle normal a cabinas separadas por cortinas de seda berenjena. La web hace el mismo camino, de la calle a la reserva, con el color del loto de su logotipo y los precios siempre a la vista. Nada de piedras ni orquídeas.',
-    colores: [['#3A1525', 'berenjena del logo'], ['#5E2443', 'cortinas'], ['#E0538A', 'borlas'], ['#D8B865', 'loto']],
-    tipos: 'Taviraj y Sarabun, de una fundición de Bangkok', web: 'hary-thai-denia/', h: 750,
-    altMovil: 'Portada móvil de Hary Thai: fondo berenjena, titular «Masaje tailandés en Dénia» en dorado y botón para pedir cita por WhatsApp.',
-    altEscritorio: 'Portada de escritorio de Hary Thai: fondo berenjena, titular dorado y una foto de la sala enmarcada por cortinas recogidas con borlas.',
-  },
-  {
-    id: 'gula', nombre: 'GULA', tipo: 'Bar, restaurante y pizzería', lugar: 'Dénia', corto: 'Bar y pizzería · Dénia',
-    c: '#2C9AA3', t: '#16191B', concepto: 'El reloj de Gula',
-    idea: 'Abre a las 6:00 con café y cierra a las 23:30 con pizzas. La portada lee la hora de Dénia y dice qué toca ahora: desayuno, almuerzo, menú o pizza. La marca a pincel que estrenaron en 2026 se respeta, no se reinventa.',
-    colores: [['#EFE9DD', 'papel de la carta'], ['#16191B', 'tinta del logo'], ['#2C9AA3', 'turquesa Gula'], ['#0C4A52', 'petróleo']],
-    tipos: 'Knewave, Barlow Condensed y Barlow', web: 'gula-denia/', h: 750,
-    altMovil: 'Portada móvil de GULA: el nombre a pincel, el horario de 6:00 a 23:30, una tarjeta con lo que hay ahora y una pizza en una tabla.',
-    altEscritorio: 'Portada de escritorio de GULA: el nombre a pincel negro sobre papel crema, una pizza en tabla de madera, la tarjeta «Ahora en Gula» y una regla del día de 6:00 a 23:30.',
-  },
-  {
-    id: 'federico', nombre: 'Casa Federico', tipo: 'Arroces y pescado de lonja', lugar: 'Les Marines, Dénia', corto: 'Arrocería · Les Marines',
-    c: '#C9A66A', t: '#251D17', concepto: 'Bajo el cañizo',
-    idea: 'Desde 1980, un chiringuito de playa que se hizo restaurante sin perder la sombra. La web es su recetario abierto bajo el cañizo: el valenciano primero en los capítulos, la tinta roja de su carta y las fotos de la casa.',
-    colores: [['#F4EEE2', 'recetario'], ['#8C2B1B', 'tinta del grabado'], ['#C9A66A', 'caña del techo'], ['#26392B', 'plantas de la terraza']],
-    tipos: 'Libre Caslon y Hanken Grotesk', web: 'casa-federico-denia/', h: 750,
-    altMovil: 'Portada móvil de Casa Federico: el nombre en romana clásica, «Arroces de antaño y pescado de la lonja, bajo el cañizo», el botón de reservar y la terraza.',
-    altEscritorio: 'Portada de escritorio de Casa Federico: el nombre en romana sobre papel de recetario, la terraza cubierta de cañizo y una paella vista desde arriba.',
-  },
-  {
-    id: 'xato', nombre: 'Xato', tipo: 'Gastrotaberna de arroces y tapas', lugar: 'Beniarbeig', corto: 'Gastrotaberna · Beniarbeig',
-    c: '#A3192B', t: '#FFFFFF', concepto: 'Pared roja, mantel blanco, vaso violeta',
-    idea: 'Se construye con lo que ves al entrar: paredes rojas, manteles blancos y vasos tallados violeta. Arroz a mediodía y tapas por la noche, y la fianza de la reserva explicada en un ticket de caja.',
-    colores: [['#A3192B', 'pared'], ['#FAF7F4', 'mantel'], ['#151012', 'rótulo'], ['#6A4C9C', 'vaso tallado']],
-    tipos: 'Gloock y Sofia Sans', web: 'xato-gastrotaberna/', h: 750,
-    altMovil: 'Portada móvil de Xato: «A mediodía, arroz.» sobre pared roja con la foto de un arroz y, debajo, el turno de noche.',
-    altEscritorio: 'Portada de escritorio de Xato: dos mitades, roja con «A mediodía, arroz.» y negra con «Por la noche, tapas.», cada una con su foto.',
+    id: 'beekery', nombre: 'Beekery', tipo: 'Obrador de pan y pastelería', lugar: 'Dénia', corto: 'Obrador de pan · Dénia',
+    c: '#E3BC6C', t: '#17110D', concepto: 'La noche del horno y el papel kraft',
+    idea: 'Su hogaza real, convertida en un disco con un anillo de texto que gira: masa madre, trigo de la Marina Alta, desde 2019. Debajo, el pan que sale hoy, la vitrina sobre papel kraft, palabras de su historia que cruzan la página y sus dos obradores, cada uno con su horario y si está abierto ahora.',
+    colores: [['#17110D', 'noche del horno'], ['#CDB991', 'kraft'], ['#E3BC6C', 'oro'], ['#3D7488', 'azul Beekery']],
+    tipos: 'Bodoni Moda, Mrs Saint Delafield y Hanken Grotesk', web: 'beekery/', h: 750,
+    altMovil: 'Portada móvil de Beekery: «obrador» manuscrito sobre BEEKERY en versales, «Pan de masa madre en Dénia, desde 2019», botones para ver qué sale hoy y encargar una tarta, y la barra con llamar, WhatsApp y cómo llegar.',
+    altEscritorio: 'Portada de escritorio de Beekery: fondo oscuro y cálido, BEEKERY en versales blancas junto a una hogaza sobre una pala de madera, un sello circular que gira y una etiqueta con los panes de hoy.',
   },
   {
     id: 'basilico', nombre: 'Basilico', tipo: 'Tavernetta italovalenciana', lugar: 'Beniarbeig', corto: 'Restaurante italiano · Beniarbeig',
@@ -107,33 +53,13 @@ export const proyectos = [
     altEscritorio: 'Portada de escritorio de Niki & Niki: titular en serif verde, mesas con porcelana vistas desde arriba en círculos y una nota con lo que hay en la mesa.',
   },
   {
-    id: 'el-pegoli', nombre: 'El Pegolí', tipo: 'Restaurante marinero', lugar: 'Les Rotes, Dénia', corto: 'Restaurante · Les Rotes',
-    c: '#AE2419', t: '#FFFFFF', concepto: 'Rotulado en el muro',
-    idea: 'Una casa de comidas de 1943 cuya web decía cosas que ya no eran verdad. La nueva se construye como el muro encalado de su terraza, con el nombre rotulado a mano, y dice en portada si hoy abren.',
-    colores: [['#F6F2EA', 'cal'], ['#AE2419', 'rótulo'], ['#123F4A', 'mar'], ['#B86F3C', 'roca tosca']],
-    tipos: 'Young Serif, Yellowtail y Libre Franklin', web: 'restaurante-el-pegoli/', caso: 'el-pegoli/',
-    img: { movil: 'pegoli-mobile', escritorio: 'pegoli-hero' }, h: 758,
-    altMovil: 'Portada móvil del rediseño para El Pegolí: rótulo rojo en cursiva y un aviso con el horario de hoy y el teléfono para reservar.',
-    altEscritorio: 'Portada de escritorio de El Pegolí: «Restaurante El Pegolí» rotulado en negro y rojo sobre fondo de cal, una placa con el horario del día y las rocas de Les Rotes debajo.',
-  },
-  {
-    id: 'pizza', nombre: 'Pizza del Barrio', tipo: 'Pizza napolitana para llevar', lugar: 'Saladar, Dénia', corto: 'Pizzería · Dénia',
-    c: '#120D0A', t: '#FFFFFF', concepto: 'Del horno a la caja',
-    idea: 'Son sus palabras: napolitana para llevar. Mientras bajas, una caja de cartón construida en CSS recibe la pizza, se cierra y se imprime con su dirección. Termina donde tiene que terminar: en llamar para encargar.',
-    colores: [['#120D0A', 'noche del horno'], ['#FFC86A', 'llama'], ['#C79D66', 'caja de cartón'], ['#1E3A26', 'carteles']],
-    tipos: 'Big Shoulders Display, Onest y Permanent Marker', web: 'pizza-del-barrio-denia/', h: 750,
-    altMovil: 'Portada móvil de Pizza del Barrio: titular «Napolitana para llevar» sobre la llama del horno, un cartel con la hora de apertura y botones de llamar y WhatsApp.',
-    altEscritorio: 'Portada de escritorio de Pizza del Barrio: una pizza junto a la llama del horno, titular enorme «Napolitana para llevar» y un cartel colgado con la hora a la que se enciende el horno.',
-  },
-  {
-    id: 'fisioterapia-denia', nombre: 'Fisioterapia Dénia', tipo: 'Fisioterapia y osteopatía', lugar: 'Dénia', corto: 'Fisioterapia · Dénia',
-    c: '#8FB3CB', t: '#13293D', concepto: 'Calma y claridad',
-    idea: 'Dos direcciones distintas en su propia web, el horario escondido y ninguna foto de quien atiende. La nueva se ordena por lo que le duele al paciente, no por técnicas, con el azul de la mariposa de su logotipo.',
-    colores: [['#F6F3EE', 'lino'], ['#13293D', 'tinta'], ['#1E5A7A', 'mar'], ['#8FB3CB', 'mariposa']],
-    tipos: 'Newsreader e Instrument Sans', caso: 'fisioterapia-denia/',
-    img: { movil: 'fisio-mobile', escritorio: 'fisio-hero' }, h: 825,
-    altMovil: 'Portada móvil del rediseño para Fisioterapia Dénia: titular en serif azul y botón grande para reservar cita por teléfono.',
-    altEscritorio: 'Portada de escritorio de Fisioterapia Dénia: titular «Fisioterapia y osteopatía en Dénia, a la medida de cada persona», botón para reservar cita y un hueco marcado para la foto de Yolanda.',
+    id: 'gula', nombre: 'GULA', tipo: 'Bar, restaurante y pizzería', lugar: 'Dénia', corto: 'Bar y pizzería · Dénia',
+    c: '#2C9AA3', t: '#16191B', concepto: 'El reloj de Gula',
+    idea: 'Abre a las 6:00 con café y cierra a las 23:30 con pizzas. La portada lee la hora de Dénia y dice qué toca ahora: desayuno, almuerzo, menú o pizza. La marca a pincel que estrenaron en 2026 se respeta, no se reinventa.',
+    colores: [['#EFE9DD', 'papel de la carta'], ['#16191B', 'tinta del logo'], ['#2C9AA3', 'turquesa Gula'], ['#0C4A52', 'petróleo']],
+    tipos: 'Knewave, Barlow Condensed y Barlow', web: 'gula-denia/', h: 750,
+    altMovil: 'Portada móvil de GULA: el nombre a pincel, el horario de 6:00 a 23:30, una tarjeta con lo que hay ahora y una pizza en una tabla.',
+    altEscritorio: 'Portada de escritorio de GULA: el nombre a pincel negro sobre papel crema, una pizza en tabla de madera, la tarjeta «Ahora en Gula» y una regla del día de 6:00 a 23:30.',
   },
   {
     id: 'cristina', nombre: 'Cristina Alexandre', tipo: 'Peluquería', lugar: 'Calle Quevedo, Dénia', corto: 'Peluquería · Dénia',
@@ -144,22 +70,12 @@ export const proyectos = [
     altMovil: 'Portada móvil de Cristina Alexandre: el salón dentro de un arco con luz cálida, el titular «Iluminar sin perder tu esencia» y el botón para pedir cita por WhatsApp.',
     altEscritorio: 'Portada de escritorio de Cristina Alexandre: fondo oscuro, titular en serif con «tu esencia» en cursiva ámbar y el salón dentro de un arco iluminado.',
   },
-  {
-    id: 'beekery', nombre: 'Beekery', tipo: 'Obrador de pan y pastelería', lugar: 'Avenida de Gandia, Dénia', corto: 'Obrador de pan · Dénia',
-    c: '#B8914A', t: '#231A13', concepto: 'Cada pan tiene su día',
-    idea: 'Hay panes que solo salen un día a la semana, y quien no lo sabe va el día que no toca. Una agenda marca qué sale hoy, un aviso dice si está abierto y los encargos llegan por WhatsApp ya redactados.',
-    colores: [['#F5EFE5', 'harina'], ['#231A13', 'corteza'], ['#24505E', 'azul de la marca'], ['#B8914A', 'trigo']],
-    tipos: 'DM Serif Display, Instrument Sans y DM Mono', caso: 'beekery/',
-    img: { movil: 'beekery-mobile', escritorio: 'beekery-agenda' }, h: 880,
-    altMovil: 'Portada móvil del diseño para Beekery: indicador de «Abierto ahora», titular «Pan que no entiende de prisas» y barra inferior con llamar, WhatsApp y cómo llegar.',
-    altEscritorio: 'Sección «Cada pan tiene su día» del diseño para Beekery: una columna por día de la semana con los panes que salen del horno y el día de hoy destacado.',
-  },
 ];
 
 // Palabras del rotor de la portada, cada una con su web. «negocio» va primero y sin JS se queda.
 const rotor = [
-  ['heladería', 'bernies'], ['coctelería', 'sacristia'], ['taller', 'seriart'], ['floristería', 'boreal'],
-  ['bar', 'gula'], ['peluquería', 'cristina'], ['arrocería', 'federico'], ['pizzería', 'pizza'], ['panadería', 'niki'],
+  ['panadería', 'beekery'], ['floristería', 'boreal'], ['restaurante', 'basilico'],
+  ['bar', 'gula'], ['peluquería', 'cristina'], ['cafetería', 'niki'],
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -226,21 +142,10 @@ function htmlMuestrario() {
               <span class="muestra-pie">
                 <b>${esc(p.nombre)}</b>
                 <span>${esc(p.corto)}</span>
-              </span>${p.caso ? '\n              <span class="muestra-caso">Caso</span>' : ''}
-            </a>
-          </li>`).join('');
-  // La muestra que falta: un hueco que lleva al contacto. El CSS solo la enseña cuando completa la última fila.
-  const tuya = `
-          <li class="muestra muestra-tuya">
-            <a href="contacto/">
-              <span class="muestra-campo"><span class="muestra-pantalla" aria-hidden="true"><span>¿El tuyo?</span></span></span>
-              <span class="muestra-pie">
-                <b>Tu negocio</b>
-                <span>Cuéntame cómo es <span aria-hidden="true">→</span></span>
               </span>
             </a>
-          </li>`;
-  return `<ul class="muestrario-pared">${lis}${tuya}
+          </li>`).join('');
+  return `<ul class="muestrario-pared">${lis}
         </ul>`;
 }
 
